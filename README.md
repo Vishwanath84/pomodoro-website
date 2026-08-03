@@ -1,9 +1,22 @@
-# Pomodoro Website
+# PomoVault
 
-A simple Pomodoro timer clone I vibe coded with [Antigravity](https://antigravity.google) for my personal study sessions.
+A free, privacy-first Pomodoro timer for students and deep workers.
 
-No premium features, no sign-ups — just a clean timer, tasks, and local reports that work offline.
+## Why this exists
+- No login required
+- No data collection
+- No premium paywalls
+- Subject tracking, session notes, and templates included
 
-Built for my own use, but feel free to fork it if you find it helpful.
+## Try it live
+[click here](https://vishwanath84.github.io/pomodoro-website/)
 
-Updated app with notes, templates, streak calendar, and sound effects
+## Features
+- Customisable subject categories
+- Session templates for recurring study routines
+- Local session notes
+- Streak calendar and focus reports
+- Export/backup your data anytime
+
+## Support
+If you find this useful, consider [buying me a coffee].
