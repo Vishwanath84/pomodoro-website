@@ -1,5 +1,5 @@
 /**
- * Pomofocus Clone - Single Page Application Script
+ * PomoVault - Single Page Application Script
  * Vanilla JavaScript with localStorage persistence & Web Audio API synthesis
  */
 
@@ -129,6 +129,14 @@
   const closeNotesBtnEl = document.getElementById('close-notes-btn');
   const closeNotesFooterBtnEl = document.getElementById('close-notes-footer-btn');
   const notesViewerListEl = document.getElementById('notes-viewer-list');
+
+  // Support / Donation Modal DOM
+  const supportFooterBtnEl = document.getElementById('support-footer-btn');
+  const supportModalEl = document.getElementById('support-modal');
+  const closeSupportModalEl = document.getElementById('close-support-modal');
+  const closeSupportFooterBtnEl = document.getElementById('close-support-footer-btn');
+  const copyAddressBtnEl = document.getElementById('copy-address-btn');
+  const cryptoAddressTextEl = document.getElementById('crypto-address-text');
 
   // Report Modal DOM
   const reportBtnEl = document.getElementById('report-btn');
@@ -450,11 +458,13 @@
     timerDisplayEl.textContent = formatted;
 
     const activeTask = getActiveTask();
-    let statusText = 'Time to focus!';
+    let statusText = 'PomoVault';
     if (currentMode === 'shortBreak' || currentMode === 'longBreak') {
       statusText = 'Time for a break!';
     } else if (activeTask) {
       statusText = activeTask.title;
+    } else {
+      statusText = 'PomoVault';
     }
     document.title = `${formatted} - ${statusText}`;
 
@@ -991,6 +1001,32 @@
       });
 
       notesViewerListEl.appendChild(card);
+    });
+  }
+
+  // --- SUPPORT / DONATION MODAL LOGIC ---
+  function openSupportModal() {
+    if (supportModalEl) {
+      supportModalEl.classList.remove('hidden');
+    }
+  }
+
+  function closeSupportModal() {
+    if (supportModalEl) {
+      supportModalEl.classList.add('hidden');
+    }
+  }
+
+  function copyCryptoAddress() {
+    if (!cryptoAddressTextEl || !copyAddressBtnEl) return;
+    const addr = cryptoAddressTextEl.textContent.trim();
+    navigator.clipboard.writeText(addr).then(() => {
+      copyAddressBtnEl.textContent = 'Copied!';
+      setTimeout(() => {
+        copyAddressBtnEl.textContent = 'Copy';
+      }, 2000);
+    }).catch(err => {
+      console.warn('Clipboard copy error:', err);
     });
   }
 
@@ -1560,6 +1596,12 @@
     notesNavBtnEl.addEventListener('click', openNotesPanel);
     closeNotesBtnEl.addEventListener('click', closeNotesPanel);
     closeNotesFooterBtnEl.addEventListener('click', closeNotesPanel);
+
+    // Support Modal Triggers
+    if (supportFooterBtnEl) supportFooterBtnEl.addEventListener('click', openSupportModal);
+    if (closeSupportModalEl) closeSupportModalEl.addEventListener('click', closeSupportModal);
+    if (closeSupportFooterBtnEl) closeSupportFooterBtnEl.addEventListener('click', closeSupportModal);
+    if (copyAddressBtnEl) copyAddressBtnEl.addEventListener('click', copyCryptoAddress);
 
     moreNavBtnEl.addEventListener('click', (e) => {
       e.stopPropagation();

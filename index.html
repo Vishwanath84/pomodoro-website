@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>25:00 - Time to focus!</title>
+  <title>PomoVault - Time to focus!</title>
+  <meta name="description" content="The Pomodoro timer that respects your privacy. No login. No tracking. No paywalls. Just focus.">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.png">
@@ -18,7 +19,7 @@
           <circle cx="12" cy="12" r="10" fill="white"/>
           <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </svg>
-        <span>Pomofocus</span>
+        <span>PomoVault</span>
       </a>
       <div class="nav-actions">
         <button id="notes-nav-btn" class="nav-btn">
@@ -218,6 +219,38 @@
       </div>
     </section>
   </main>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p class="footer-tagline">Made with ❤️ by Vishwanath. Free forever. No login required. Your data stays on your device.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Vishwanath84/pomodoro-website" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <button type="button" id="support-footer-btn" class="footer-link-btn">Support</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SUPPORT / DONATION MODAL -->
+  <div id="support-modal" class="modal-overlay hidden">
+    <div class="modal-card support-modal-card">
+      <div class="support-modal-header">
+        <h3>Support PomoVault</h3>
+        <button class="modal-close-btn" id="close-support-modal">&times;</button>
+      </div>
+      <div class="support-modal-body">
+        <p class="support-text">This app is free and will always be. If you find it useful, you can support with crypto:</p>
+        <div class="crypto-address-box">
+          <span id="crypto-address-text" class="crypto-address">0x3919677A6960e5f94668626453C9A43DD7c66261</span>
+          <button type="button" id="copy-address-btn" class="btn-secondary copy-btn">Copy</button>
+        </div>
+        <p class="crypto-note">Only send Ethereum (ETH) and ERC-20 tokens to this address.</p>
+      </div>
+      <div class="support-modal-footer">
+        <button type="button" id="close-support-footer-btn" class="btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
 
   <!-- REPORT MODAL -->
   <div id="report-modal" class="modal-overlay hidden">

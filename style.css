@@ -25,6 +25,8 @@ body {
   transition: background-color 0.4s ease-in-out;
   overflow-x: hidden;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 /* TOP NAVIGATION */
@@ -147,6 +149,8 @@ body {
   max-width: 480px;
   margin: 30px auto 40px auto;
   padding: 0 16px;
+  flex: 1;
+  width: 100%;
 }
 
 /* TIMER CARD */
@@ -1523,6 +1527,136 @@ input:checked + .slider:before {
   background: #c9302c;
 }
 
+/* FOOTER */
+.app-footer {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 28px 16px;
+  margin-top: 40px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+}
+
+.footer-container {
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-tagline {
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-link {
+  color: #ffffff;
+  text-decoration: underline;
+  font-weight: 500;
+  font-size: 14px;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.footer-link:hover {
+  opacity: 1;
+}
+
+.footer-link-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  text-decoration: underline;
+  font-weight: 500;
+  font-size: 14px;
+  opacity: 0.9;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: opacity 0.2s ease;
+}
+
+.footer-link-btn:hover {
+  opacity: 1;
+}
+
+/* SUPPORT / DONATION MODAL */
+.support-modal-card {
+  max-width: 460px;
+  width: 92%;
+}
+
+.support-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.support-modal-header h3 {
+  font-size: 18px;
+  color: #333333;
+}
+
+.support-text {
+  font-size: 14px;
+  color: #444444;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+.crypto-address-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f4f4f4;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.crypto-address {
+  font-family: monospace;
+  font-size: 12px;
+  color: #222222;
+  word-break: break-all;
+  font-weight: 600;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  min-width: 75px;
+  text-align: center;
+}
+
+.crypto-note {
+  font-size: 12px;
+  color: #777777;
+  font-style: italic;
+}
+
+.support-modal-footer {
+  margin-top: 16px;
+  text-align: right;
+  border-top: 1px solid #eeeeee;
+  padding-top: 12px;
+}
+
 /* RESPONSIVE DESIGN */
 @media (max-width: 480px) {
   .nav-btn span {
@@ -1549,5 +1683,10 @@ input:checked + .slider:before {
 
   .categories-settings-grid {
     grid-template-columns: 1fr;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 8px;
   }
 }
