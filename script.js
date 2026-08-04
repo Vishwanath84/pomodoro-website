@@ -642,12 +642,12 @@
           <div class="task-check-circle" title="${task.completed ? 'Mark incomplete' : 'Mark complete'}">
             ${task.completed ? '✓' : ''}
           </div>
-          <div>
+          <div class="task-item-title-wrapper">
             <div class="task-title">
               <span class="category-dot" style="background-color: ${category.color}" title="${escapeHTML(category.name)}"></span>
               ${escapeHTML(task.title)}
             </div>
-            ${task.note ? `<div class="task-note-view">${escapeHTML(task.note)}</div>` : ''}
+            ${task.note ? `<div class="task-note-view" title="Click to expand/collapse note">📝 ${escapeHTML(task.note)}</div>` : ''}
           </div>
         </div>
         <div class="task-item-right">
@@ -665,6 +665,14 @@
         e.stopPropagation();
         toggleTaskComplete(task.id);
       });
+
+      const noteViewEl = taskEl.querySelector('.task-note-view');
+      if (noteViewEl) {
+        noteViewEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          noteViewEl.classList.toggle('expanded');
+        });
+      }
 
       const menuBtn = taskEl.querySelector('.task-item-menu-btn');
       menuBtn.addEventListener('click', (e) => {
